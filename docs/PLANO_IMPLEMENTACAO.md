@@ -100,7 +100,7 @@ interface BancoMapperInterface {
     public function mapearErro(array $apiResponse): ErroResponse;
     
     /**
-     * Mapeia payload de webhook para Transacao
+     * Mapeia payload de webhook para Cobranca
      */
     public function mapearWebhook(array $payload): array;
     
@@ -265,7 +265,7 @@ public function __construct(
 <?php
 namespace CanalPagamentos\Webhooks;
 
-use CanalPagamentos\Entities\Transacao;
+use CanalPagamentos\Entities\Cobranca;
 
 class WebhookRouter {
     private array $processors = [];
@@ -279,7 +279,7 @@ class WebhookRouter {
         string $banco,
         array $payload, 
         array $headers = []
-    ): Transacao {
+    ): Cobranca {
         if (!isset($this->processors[$banco])) {
             throw new \Exception("Nenhum processador registrado para: {$banco}");
         }
@@ -291,7 +291,7 @@ class WebhookRouter {
     /**
      * Auto-detecta banco pelos headers/payload
      */
-    public function processarAuto(array $payload, array $headers): Transacao {
+    public function processarAuto(array $payload, array $headers): Cobranca {
         $banco = $this->detectarBanco($payload, $headers);
         return $this->processar($banco, $payload, $headers);
     }
@@ -347,7 +347,7 @@ class WebhookRouter {
 #### Sprint 5.2: Controllers
 ```
 ✓ Criar DashboardController
-✓ Criar TransacoesController
+✓ Criar CobrancasController
 ✓ Criar WebhookController
 ```
 
@@ -361,9 +361,9 @@ class WebhookRouter {
 
 #### Sprint 5.4: Database
 ```
-✓ Migration: create_transacoes
+✓ Migration: create_cobrancas
 ✓ Migration: create_webhooks_log
-✓ Models: TransacaoModel, WebhookLogModel
+✓ Models: CobrancaModel, WebhookLogModel
 ```
 
 ---
@@ -402,7 +402,7 @@ Semana 4: FASE 4 + 5 (Webhooks + App)
 ```php
 // Código antigo DEVE continuar funcionando
 $pagarme = new Pagarme('sk_...', 'Minha Loja', $logger);
-$transacao = $pagarme->creditCard($cliente, $pedido, $cartao);
+$cobranca = $pagarme->creditCard($cliente, $pedido, $cartao);
 // ^ Ainda funciona
 ```
 
@@ -411,7 +411,7 @@ $transacao = $pagarme->creditCard($cliente, $pedido, $cartao);
 // Novo código com Factory
 $credenciais = CredenciaisAutenticacao::fromEnv('pagarme');
 $pagarme = BancoFactory::criar($credenciais, $logger);
-$transacao = $pagarme->creditCard($cliente, $pedido, $cartao);
+$cobranca = $pagarme->creditCard($cliente, $pedido, $cartao);
 // ^ Tambem funciona
 ```
 
@@ -446,7 +446,7 @@ tests/
 │
 └── Sandbox/ (App CI4)
     ├── DashboardControllerTest.php
-    ├── TransacoesControllerTest.php
+    ├── CobrancasControllerTest.php
     └── WebhookControllerTest.php
 ```
 

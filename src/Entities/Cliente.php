@@ -1,50 +1,74 @@
 <?php
-namespace CANNALPagamentos\Entities;
 
+declare(strict_types=1);
+
+namespace CANNAL\Entities;
+
+/**
+ * Entidade Cliente (Customer).
+ * Utilizada para criação ou sincronização do perfil do pagador junto aos Gateways.
+ */
 class Cliente extends AbstractEntity
 {
+    /** @var int|null ID do usuário na base de dados local */
+    protected ?int $id = null;
 
-    protected int $id = 0;
-
+    /** @var string|null Customer ID fornecido pelo gateway após sincronização */
     protected ?string $idOperadora = null;
 
+    /** @var string|null Nome completo ou Razão Social */
     protected ?string $nome = null;
 
+    /** @var string|null Documento nacional de identificação (CPF ou CNPJ) */
     protected ?string $cpf = null;
 
+    /** @var string|null Data de nascimento (Y-m-d) */
     protected ?string $nascimento = null;
 
+    /** @var string|null Endereço de email de contato */
     protected ?string $email = null;
 
+    /** @var string|null Telefone principal / Celular com DDD */
     protected ?string $celular = null;
 
+    /** @var string|null Logradouro do endereço (Rua, Avenida, etc) */
     protected ?string $endereco = null;
 
+    /** @var string|null Número do imóvel */
     protected ?string $enderecoNumero = null;
 
+    /** @var string|null Complemento (Apto, Sala, Bloco) */
     protected ?string $enderecoComplemento = null;
 
+    /** @var string|null Bairro */
     protected ?string $enderecoBairro = null;
 
+    /** @var string|null Cidade */
     protected ?string $enderecoCidade = null;
 
+    /** @var string|null Sigla do Estado com 2 caracteres (UF) */
     protected ?string $enderecoEstado = null;
 
+    /** @var string|null CEP sem formatação */
     protected ?string $enderecoCep = null;
 
+    /**
+     * Construtor com hidratação opcional.
+     *
+     * @param array|null $array
+     * @param string|null $prefix
+     */
     public function __construct(?array $array = null, ?string $prefix = null)
     {
         if ($array) {
             $this->importArray($array, $prefix);
         }
-        return $this;
     }
 
-    public function getId(): int
+    public function getId(): ?int
     {
         return $this->id;
     }
-
     public function setId(int $id): self
     {
         $this->id = $id;
@@ -55,7 +79,6 @@ class Cliente extends AbstractEntity
     {
         return $this->idOperadora;
     }
-
     public function setIdOperadora(?string $idOperadora): self
     {
         $this->idOperadora = $idOperadora;
@@ -66,8 +89,7 @@ class Cliente extends AbstractEntity
     {
         return $this->nome;
     }
-
-    public function setNome(string $nome): self
+    public function setNome(?string $nome): self
     {
         $this->nome = $nome;
         return $this;
@@ -77,7 +99,6 @@ class Cliente extends AbstractEntity
     {
         return $this->cpf;
     }
-
     public function setCpf(?string $cpf): self
     {
         $this->cpf = $cpf;
@@ -88,7 +109,6 @@ class Cliente extends AbstractEntity
     {
         return $this->nascimento;
     }
-
     public function setNascimento(?string $nascimento): self
     {
         $this->nascimento = $nascimento;
@@ -99,8 +119,7 @@ class Cliente extends AbstractEntity
     {
         return $this->email;
     }
-
-    public function setEmail(string $email): self
+    public function setEmail(?string $email): self
     {
         $this->email = $email;
         return $this;
@@ -110,8 +129,7 @@ class Cliente extends AbstractEntity
     {
         return $this->celular;
     }
-
-    public function setCelular(string $celular): self
+    public function setCelular(?string $celular): self
     {
         $this->celular = $celular;
         return $this;
@@ -121,7 +139,6 @@ class Cliente extends AbstractEntity
     {
         return $this->endereco;
     }
-
     public function setEndereco(?string $endereco): self
     {
         $this->endereco = $endereco;
@@ -132,7 +149,6 @@ class Cliente extends AbstractEntity
     {
         return $this->enderecoNumero;
     }
-
     public function setEnderecoNumero(?string $enderecoNumero): self
     {
         $this->enderecoNumero = $enderecoNumero;
@@ -143,7 +159,6 @@ class Cliente extends AbstractEntity
     {
         return $this->enderecoComplemento;
     }
-
     public function setEnderecoComplemento(?string $enderecoComplemento): self
     {
         $this->enderecoComplemento = $enderecoComplemento;
@@ -154,7 +169,6 @@ class Cliente extends AbstractEntity
     {
         return $this->enderecoBairro;
     }
-
     public function setEnderecoBairro(?string $enderecoBairro): self
     {
         $this->enderecoBairro = $enderecoBairro;
@@ -165,7 +179,6 @@ class Cliente extends AbstractEntity
     {
         return $this->enderecoCidade;
     }
-
     public function setEnderecoCidade(?string $enderecoCidade): self
     {
         $this->enderecoCidade = $enderecoCidade;
@@ -176,7 +189,6 @@ class Cliente extends AbstractEntity
     {
         return $this->enderecoEstado;
     }
-
     public function setEnderecoEstado(?string $enderecoEstado): self
     {
         $this->enderecoEstado = $enderecoEstado;
@@ -187,7 +199,6 @@ class Cliente extends AbstractEntity
     {
         return $this->enderecoCep;
     }
-
     public function setEnderecoCep(?string $enderecoCep): self
     {
         $this->enderecoCep = $enderecoCep;

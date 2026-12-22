@@ -1,225 +1,129 @@
 <?php
-namespace CANNALPagamentos\Entities;
 
+declare(strict_types=1);
+
+namespace CANNAL\Entities;
+
+/**
+ * Entidade Cartão.
+ * Pode representar dados brutos (capturados via formulário) ou um Token armazenado (Cofre).
+ */
 class Cartao extends AbstractEntity
 {
+    /** @var string|null Card ID ou Token registrado na operadora */
+    protected ?string $id = null;
 
-    protected string $numero;
+    /** @var string|null PAN do Cartão completo (não deve ser armazenado localmente) */
+    protected ?string $numero = null;
 
-    protected string $codigo;
+    /** @var string|null Código de Segurança (CVV/CVC) */
+    protected ?string $codigo = null;
 
-    protected int $vencimento_mes;
+    /** @var int|null Mês de validade do cartão (01 a 12) */
+    protected ?int $vencimentoMes = null;
 
-    protected int $vencimento_ano;
+    /** @var int|null Ano de validade com 2 ou 4 dígitos */
+    protected ?int $vencimentoAno = null;
 
-    protected string $nome;
+    /** @var string|null Nome impresso no cartão */
+    protected ?string $nome = null;
 
-    protected ?bool $salvar = true;
+    /** @var bool Flag para sinalizar ao gateway que deseja tokenizar o cartão para futuras compras */
+    protected bool $salvar = true;
 
-    protected ?string $id;
+    /** @var string|null Últimos quatro dígitos (usado em retornos de cofre) */
+    protected ?string $ultimosQuatro = null;
 
-    protected ?string $ultimosQuatro;
+    /** @var string|null Bandeira detectada (Visa, Mastercard, Amex, etc) */
+    protected ?string $bandeira = null;
 
-    protected ?string $bandeira;
+    public function __construct() {}
 
-    public function __construct()
+    public function getId(): ?string
     {
+        return $this->id;
+    }
+    public function setId(?string $id): self
+    {
+        $this->id = $id;
         return $this;
     }
 
-    /**
-     * Obtém número do cartão
-     *
-     * @return string
-     */
-    public function getNumero(): string
+    public function getNumero(): ?string
     {
         return $this->numero;
     }
-
-    /**
-     * Define o número do cartão
-     *
-     * @param string $numero
-     * @return self
-     */
     public function setNumero(string $numero): self
     {
         $this->numero = $numero;
         return $this;
     }
 
-    /**
-     * Obtém o código.
-     *
-     * @return string
-     */
-    public function getCodigo(): string
+    public function getCodigo(): ?string
     {
         return $this->codigo;
     }
-
-    /**
-     * Define o código.
-     *
-     * @param string $codigo
-     * @return self
-     */
     public function setCodigo(string $codigo): self
     {
         $this->codigo = $codigo;
         return $this;
     }
 
-    /**
-     * Obtém o mês de vencimento
-     *
-     * @return int
-     */
-    public function getVencimentoMes(): int
+    public function getVencimentoMes(): ?int
     {
-        return $this->vencimento_mes;
+        return $this->vencimentoMes;
     }
-
-    /**
-     * Define o mês de vencimento
-     *
-     * @param int $vencimento_mes
-     * @return self
-     */
-    public function setVencimentoMes(int $vencimento_mes): self
+    public function setVencimentoMes(int $vencimentoMes): self
     {
-        $this->vencimento_mes = $vencimento_mes;
+        $this->vencimentoMes = $vencimentoMes;
         return $this;
     }
 
-    /**
-     * Obtém o ano de vencimento
-     *
-     * @return int
-     */
-    public function getVencimentoAno(): int
+    public function getVencimentoAno(): ?int
     {
-        return $this->vencimento_ano;
+        return $this->vencimentoAno;
     }
-
-    /**
-     * Define o ano de vencimento.
-     *
-     * @param int $vencimento_ano
-     * @return self
-     */
-    public function setVencimentoAno(int $vencimento_ano): self
+    public function setVencimentoAno(int $vencimentoAno): self
     {
-        $this->vencimento_ano = $vencimento_ano;
+        $this->vencimentoAno = $vencimentoAno;
         return $this;
     }
 
-    /**
-     * Obtém o nome
-     *
-     * @return string
-     */
-    public function getNome(): string
+    public function getNome(): ?string
     {
         return $this->nome;
     }
-
-    /**
-     * Define o nome
-     *
-     * @param string $nome
-     * @return self
-     */
     public function setNome(string $nome): self
     {
         $this->nome = $nome;
         return $this;
     }
 
-    /**
-     * Obtém salvar
-     *
-     * @return bool
-     */
     public function getSalvar(): bool
     {
         return $this->salvar;
     }
-
-    /**
-     * Define o salvar
-     *
-     * @param bool $salvar
-     * @return self
-     */
     public function setSalvar(bool $salvar): self
     {
         $this->salvar = $salvar;
         return $this;
     }
 
-    /**
-     * Obtém o id
-     *
-     * @return string
-     */
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    /**
-     * Define o id
-     *
-     * @param string $id
-     * @return self
-     */
-    public function setId(string $id): self
-    {
-        $this->id = $id;
-        return $this;
-    }
-
-    /**
-     * Obtém os últimos quatro dígitos
-     *
-     * @return string
-     */
-    public function getUltimosQuatro(): string
+    public function getUltimosQuatro(): ?string
     {
         return $this->ultimosQuatro;
     }
-
-    /**
-     * Define os últimos quatro dígitos
-     *
-     * @param string $ultimosQuatro
-     * @return self
-     */
-    public function setUltimosQuatro(string $ultimosQuatro): self
+    public function setUltimosQuatro(?string $ultimosQuatro): self
     {
         $this->ultimosQuatro = $ultimosQuatro;
         return $this;
     }
 
-    /**
-     * Obtém a bandeira
-     *
-     * @return string
-     */
-    public function getBandeira(): string
+    public function getBandeira(): ?string
     {
         return $this->bandeira;
     }
-
-    /**
-     * Define a bandeira
-     *
-     * @param string $bandeira
-     * @return self
-     */
-    public function setBandeira(string $bandeira): self
+    public function setBandeira(?string $bandeira): self
     {
         $this->bandeira = $bandeira;
         return $this;

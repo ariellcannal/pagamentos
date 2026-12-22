@@ -276,7 +276,7 @@ Documentos citados nos arquivos:
 - src/PagamentosInterface.php (interface base)
 - src/Interfaces/Pagarme.php (ex: Pagarme)
 - src/Interfaces/Asaas.php (ex: Asaas)
-- src/Entities/Transacao.php (entity resposta)
+- src/Entities/Cobranca.php (entity resposta)
 - src/Webhooks/PagarmeWebhookProcessor.php (ex webhook)
 
 ---

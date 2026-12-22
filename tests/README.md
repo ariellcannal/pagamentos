@@ -1,10 +1,10 @@
 # Sandbox App
 
-Este diretorio contem uma aplicacao de sandbox funcional para validar transacoes e webhooks usando a biblioteca.
+Este diretorio contem uma aplicacao de sandbox funcional para validar cobrancas e webhooks usando a biblioteca.
 
 ## Objetivo
 
-- Testar transacoes por banco (Pagarme, C6, Inter, Asaas)
+- Testar cobrancas por banco (Pagarme, C6, Inter, Asaas)
 - Testar processamento de webhook unificado
 - Persistir requests e responses em SQLite
 - Rodar de forma simples via front-controller em `tests/public/index.php`
@@ -12,7 +12,7 @@ Este diretorio contem uma aplicacao de sandbox funcional para validar transacoes
 ## Estrutura
 
 - app/Controllers/DashboardController.php
-- app/Controllers/TransacoesController.php
+- app/Controllers/cobrancasController.php
 - app/Controllers/WebhookController.php
 - app/Support/Bootstrap.php
 - app/Support/Storage.php

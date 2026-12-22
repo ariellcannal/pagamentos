@@ -38,17 +38,17 @@ $pedido->setValor(100.00);
 $pedido->setDescricao('Seu Produto');
 
 // Gerar boleto
-$transacao = $asaas->boleto($cliente, $pedido);
+$cobranca = $asaas->boleto($cliente, $pedido);
 
-echo "Cobrança criada: " . $transacao->getOperadoraID();
+echo "Cobrança criada: " . $cobranca->getOperadoraID();
 ```
 
 ### 2. Pagamento via PIX
 
 ```php
 // Mesmo cliente e pedido do exemplo anterior
-$transacao = $asaas->pix($cliente, $pedido);
-$qrCode = $transacao->getPixQrCodeUrl();
+$cobranca = $asaas->pix($cliente, $pedido);
+$qrCode = $cobranca->getPixQrCodeUrl();
 
 echo "QR Code: $qrCode";
 ```
@@ -65,8 +65,8 @@ $cartao->setVencimentoMes(12);
 $cartao->setVencimentoAno(2025);
 $cartao->setCodigo('123');
 
-$transacao = $asaas->creditCard($cliente, $pedido, $cartao);
-echo "Transação processada: " . $transacao->getOperadoraID();
+$cobranca = $asaas->creditCard($cliente, $pedido, $cartao);
+echo "Transação processada: " . $cobranca->getOperadoraID();
 ```
 
 ---
@@ -87,10 +87,10 @@ $headers = getallheaders();
 $processor = new AsaasWebhookProcessor(new NullLogger(), 'seu_token_aqui');
 
 try {
-    $transacao = $processor->process($payload, $headers);
+    $cobranca = $processor->process($payload, $headers);
     
     // Atualizar banco de dados
-    update_transaction($transacao->getOperadoraID(), $transacao->getOperadoraStatus());
+    update_transaction($cobranca->getOperadoraID(), $cobranca->getOperadoraStatus());
     
     http_response_code(200);
 } catch (Exception $e) {
@@ -224,7 +224,7 @@ $token = 'seu_token_producao';
 
 2. **Ver resposta bruta:**
    ```php
-   $transacao->getOperadoraResposta(); // JSON da API
+   $cobranca->getOperadoraResposta(); // JSON da API
    ```
 
 3. **Testar webhook localmente:**

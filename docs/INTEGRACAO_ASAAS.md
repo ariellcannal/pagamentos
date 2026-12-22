@@ -43,8 +43,8 @@ $pedido->setDataVencimento('2025-12-31');
 
 // Processar pagamento via Boleto
 try {
-    $transacao = $asaas->boleto($cliente, $pedido);
-    echo "Transação criada: " . $transacao->getOperadoraID();
+    $cobranca = $asaas->boleto($cliente, $pedido);
+    echo "Transação criada: " . $cobranca->getOperadoraID();
 } catch (Exception $e) {
     echo "Erro: " . $e->getMessage();
 }
@@ -55,15 +55,15 @@ try {
 ### 1. Boleto
 
 ```php
-$transacao = $asaas->boleto($cliente, $pedido);
-$boletoUrl = $transacao->getOperadoraResposta(); // Contém todos os dados do boleto
+$cobranca = $asaas->boleto($cliente, $pedido);
+$boletoUrl = $cobranca->getOperadoraResposta(); // Contém todos os dados do boleto
 ```
 
 ### 2. PIX (QR Code Dinâmico)
 
 ```php
-$transacao = $asaas->pix($cliente, $pedido);
-$pixQrCodeUrl = $transacao->getPixQrCodeUrl(); // URL do QR Code
+$cobranca = $asaas->pix($cliente, $pedido);
+$pixQrCodeUrl = $cobranca->getPixQrCodeUrl(); // URL do QR Code
 ```
 
 ### 3. Cartão de Crédito
@@ -78,7 +78,7 @@ $cartao->setVencimentoMes(12);
 $cartao->setVencimentoAno(2025);
 $cartao->setCodigo('123');
 
-$transacao = $asaas->creditCard($cliente, $pedido, $cartao);
+$cobranca = $asaas->creditCard($cliente, $pedido, $cartao);
 ```
 
 ### 4. Salvar Cartão
@@ -90,7 +90,7 @@ $tokenCartao = $cartaoSalvo->getId();
 // Usar cartão salvo em futuras transações
 $cartaoToken = new Cartao();
 $cartaoToken->setId($tokenCartao);
-$transacao = $asaas->creditCard($cliente, $pedido, $tokenCartao);
+$cobranca = $asaas->creditCard($cliente, $pedido, $tokenCartao);
 ```
 
 ## Webhooks
@@ -127,10 +127,10 @@ $authToken = 'seu_token_webhook_configurado';
 $processor = new AsaasWebhookProcessor(new NullLogger(), $authToken);
 
 try {
-    $transacao = $processor->process($payload, $headers);
+    $cobranca = $processor->process($payload, $headers);
     
     // Atualizar seu banco de dados com os dados da transação
-    echo json_encode(['success' => true, 'id' => $transacao->getOperadoraID()]);
+    echo json_encode(['success' => true, 'id' => $cobranca->getOperadoraID()]);
 } catch (Exception $e) {
     http_response_code(400);
     echo json_encode(['error' => $e->getMessage()]);
@@ -187,9 +187,9 @@ URL base: `https://api.asaas.com/v3`
 ### Recuperar Cobrança
 
 ```php
-$transacao = $asaas->getCharge('pay_xxxxx');
-echo $transacao->getValorBruto();
-echo $transacao->getOperadoraStatus();
+$cobranca = $asaas->getCharge('pay_xxxxx');
+echo $cobranca->getValorBruto();
+echo $cobranca->getOperadoraStatus();
 ```
 
 ### Listar Cartões Salvos
@@ -204,7 +204,7 @@ foreach ($cartoes as $cartao) {
 ### Reembolsar Cobrança
 
 ```php
-$transacao = $asaas->refund('pay_xxxxx', 10000); // Valor em centavos
+$cobranca = $asaas->refund('pay_xxxxx', 10000); // Valor em centavos
 ```
 
 ### Cancelar Cobrança
@@ -229,7 +229,7 @@ use CANNALPagamentos\Interfaces\Asaas;
 use RuntimeException;
 
 try {
-    $transacao = $asaas->pix($cliente, $pedido);
+    $cobranca = $asaas->pix($cliente, $pedido);
 } catch (RuntimeException $e) {
     // Erro específico da API Asaas
     echo "Erro Asaas: " . $e->getMessage();

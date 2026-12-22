@@ -48,7 +48,7 @@
 
 **Características:**
 - Validação de token de autenticação
-- Mapeamento automático para entidade `Transacao`
+- Mapeamento automático para entidade `Cobranca`
 - Extração de dados do payload
 - Validação de segurança
 
@@ -209,7 +209,7 @@
        │
        ▼
 ┌─────────────────┐
-│ Transacao       │
+│ Cobranca       │
 │ (standardizada) │
 └─────────────────┘
 ```

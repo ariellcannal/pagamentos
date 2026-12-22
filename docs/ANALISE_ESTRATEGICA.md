@@ -11,7 +11,7 @@
 ### ✅ Pontos Positivos
 
 1. **Padrão de Interface bem definido** - `PagamentosInterface` fornece contrato claro
-2. **Entidades genéricas** - `Cliente`, `Pedido`, `Cartao`, `Transacao` funcionam com todos bancos
+2. **Entidades genéricas** - `Cliente`, `Pedido`, `Cartao`, `Cobranca` funcionam com todos bancos
 3. **Webhook Processor abstrato** - `WebhookProcessorInterface` permite múltiplas implementações
 4. **Logger integrado** - PSR-3 para logging consistente
 5. **Estrutura de pastas lógica** - Interfaces, Entities, Webhooks, Mocks bem organizados
@@ -37,20 +37,20 @@ new Asaas($apiKey, $nome = null, $logger = null)
 #### 2. **Métodos com Parâmetros Inconsistentes** 🔴 CRÍTICO
 ```php
 // Pagarme
-public function creditCard(Cliente &$cli, Pedido $pedido, Cartao|string $cartao): Transacao
+public function creditCard(Cliente &$cli, Pedido $pedido, Cartao|string $cartao): Cobranca
 
 // Inter (faltam parâmetros obrigatórios)
-public function creditCard(Cliente &$cli, Pedido $pedido, $cartao, ?string $token = null): Transacao
+public function creditCard(Cliente &$cli, Pedido $pedido, $cartao, ?string $token = null): Cobranca
 
 // C6 (mesma inconsistência)
-public function creditCard(Cliente &$cli, Pedido $pedido, $cartao, ?string $token = null): Transacao
+public function creditCard(Cliente &$cli, Pedido $pedido, $cartao, ?string $token = null): Cobranca
 ```
 
 #### 3. **Falta de Método Criar Cliente** 🔴 CRÍTICO
 Não há `createCustomer()` na interface, mas é necessário.
 
 #### 4. **Resposta Sem Padronização em Português** 🔴 CRÍTICO
-`Transacao` retorna dados brutos da operadora sem mapeamento:
+`Cobranca` retorna dados brutos da operadora sem mapeamento:
 - `operadoraStatus`: "CONFIRMED", "PENDING", "RECEIVED" (inglês, varia por banco)
 - Falta campo padronizado como `statusPadronizado` em português
 
@@ -209,7 +209,7 @@ class CredenciaisAutenticacao {
 }
 ```
 
-### 6. **Melhorias na Interface PagamentosInterface** OK - Se algum banco não suportar alguma dessas funções retornar throw new CANNALPagamentosException
+### 6. **Melhorias na Interface PagamentosInterface** OK - Se algum banco não suportar alguma dessas funções retornar throw new CANNALGatewaysException
 
 ```php
 interface PagamentosInterface {
@@ -229,12 +229,12 @@ interface PagamentosInterface {
     public function deletarCartao(string $id): bool;
     
     // NOVOS - Obter informações
-    public function obterTransacao(string $id): PagamentoResponse;
-    public function listarTransacoes(...): array;
+    public function obterCobranca(string $id): PagamentoResponse;
+    public function listarCobrancas(...): array;
     
     // EXISTENTES (renomear para padrão)
-    public function estornar(string $idTransacao, float $valor): PagamentoResponse; // Rename: refund
-    public function cancelar(string $idTransacao): PagamentoResponse;           // Rename: cancelCharge
+    public function estornar(string $idCobranca, float $valor): PagamentoResponse; // Rename: refund
+    public function cancelar(string $idCobranca): PagamentoResponse;           // Rename: cancelCharge
     
     // INFO
     public function obterNome(): string; // Rename: getNome
@@ -306,25 +306,25 @@ tests/
 ├── app/
 │   ├── Controllers/
 │   │   ├── DashboardController.php     # Página principal
-│   │   ├── TransacoesController.php
+│   │   ├── CobrancasController.php
 │   │   └── WebhookController.php
 │   ├── Models/
-│   │   ├── TransacaoModel.php
+│   │   ├── CobrancaModel.php
 │   │   └── WebhookLogModel.php
 │   ├── Views/
 │   │   ├── layout.php
 │   │   ├── dashboard.php
 │   │   ├── pagarme/
-│   │   │   ├── transacoes.php
+│   │   │   ├── cobrancas.php
 │   │   │   └── webhooks.php
 │   │   ├── asaas/
-│   │   │   ├── transacoes.php
+│   │   │   ├── cobrancas.php
 │   │   │   └── webhooks.php
 │   │   ├── c6/
-│   │   │   ├── transacoes.php
+│   │   │   ├── cobrancas.php
 │   │   │   └── webhooks.php
 │   │   └── inter/
-│   │       ├── transacoes.php
+│   │       ├── cobrancas.php
 │   │       └── webhooks.php
 │   └── Database/
 │       └── Migrations/
@@ -367,7 +367,7 @@ tests/
 
 4. **Banco de Dados**
    ```sql
-   transacoes:
+   cobrancas:
    - id (PK)
    - banco (pagarme, asaas, c6, inter)
    - id_operadora

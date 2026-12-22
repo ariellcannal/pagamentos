@@ -1,18 +1,29 @@
 <?php
 
-namespace CANNALPagamentos\Interfaces;
+declare(strict_types=1);
 
-use CANNALPagamentos\Entities\Transacao;
+namespace CANNAL\Interfaces;
 
+use CANNAL\Entities\Cobranca;
+use CANNAL\Exceptions\CANNALGatewaysException;
+
+/**
+ * Contrato para processadores de Webhook de cada Gateway.
+ *
+ * Cada implementação é responsável por interpretar o payload bruto de um
+ * fornecedor específico e retornar uma entidade {@see Cobranca} normalizada.
+ */
 interface WebhookProcessorInterface
 {
     /**
-     * Processa o payload bruto do Webhook de um Gateway.
+     * Processa o payload bruto de um Webhook e retorna a Cobrança normalizada.
      *
-     * @param array $payload O payload JSON/Array recebido do Gateway.
-     * @param array $headers Os headers HTTP para validação de segurança.
-     * @return Transacao A entidade de Transacao padronizada.
-     * @throws \Exception Em caso de falha na validação ou processamento.
+     * @param array<string, mixed>  $payload O corpo JSON decodificado recebido do Gateway.
+     * @param array<string, string> $headers Os cabeçalhos HTTP da requisição para validação de segurança.
+     *
+     * @return Cobranca A entidade de Cobrança padronizada.
+     *
+     * @throws CANNALGatewaysException Em caso de falha na validação ou payload malformado.
      */
-    public function process(array $payload, array $headers): Transacao;
+    public function process(array $payload, array $headers): Cobranca;
 }
